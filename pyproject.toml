@@ -1,0 +1,8 @@
+[project]
+name = "final_project"
+version = "0.1.0"
+
+[buil-system]
+requires = ["setuptools"]
+build-backend = "setuptools.buil_meta
+    
