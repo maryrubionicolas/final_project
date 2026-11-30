@@ -2,7 +2,6 @@
 name = "final_project"
 version = "0.1.0"
 
-[buil-system]
+[build-system]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
-
