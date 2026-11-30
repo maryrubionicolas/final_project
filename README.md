@@ -15,6 +15,7 @@ All data comes from Inside Airbnb (https://insideairbnb.com/get-the-data/)
 
 | Release | Save as | Link |
 |---------|---------|------|
+| March 2019 | `barcelona_2019.csv` |
 | December 2025 | `listings.csv_1225.gz` | https://data.insideairbnb.com/spain/catalonia/barcelona/2025-12-14/data/listings.csv.gz |
 | March 2026 | `listings.csv_0326.gz` | https://data.insideairbnb.com/spain/catalonia/barcelona/2026-03-21/data/listings.csv.gz |
 | June 2026 | `listings.csv_0626.gz` | https://data.insideairbnb.com/spain/catalonia/barcelona/2026-06-24/data/listings.csv.gz |
