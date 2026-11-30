@@ -7,10 +7,13 @@ from .host import Host
 
 class City:
 
-    def __init__(self, size, area_rates):
+    def __init__(self, size, area_rates, max_assets=None):
         self.size = size
         self.area_rates = area_rates
         self.step = 0
+        # Maximum number of places one host can own.
+        # None = original rule (V0, no limit); 2 = modified rule (V1)
+        self.max_assets = max_assets
 
     def initialize(self):
 

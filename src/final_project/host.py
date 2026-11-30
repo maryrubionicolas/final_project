@@ -12,6 +12,15 @@ class Host:
             self.profits += place.rate * place.occupancy
 
     def make_bids(self):
+        # ORIGINAL RULE (V0): no limit, a host could keep buying places forever.
+        #   (there was no check here: every host always looked for opportunities)
+        #
+        # MODIFIED RULE (V1): a host that already owns max_assets places
+        # makes no bids. If city.max_assets is None, the original rule applies.
+        max_assets = self.city.max_assets
+        if max_assets is not None and len(self.assets) >= max_assets:
+            return []
+
         opportunities = set()
         for pid in self.assets:
             place = self.city.places[pid]
