@@ -9,13 +9,10 @@ from matplotlib.patches import Patch
 from final_project.city import City
 
 
-# Set random seeds for reproducibility
-random.seed(42)
-np.random.seed(42)
-
 # Simulation parameters
 size = 10
 months = 180
+seed = 42
 
 area_rates = {
     0: (100, 200),
@@ -24,25 +21,47 @@ area_rates = {
     3: (150, 450)
 }
 
-# Create and initialize the city
-city = City(size, area_rates)
-city.initialize()
+# Rule change: maximum number of places per host
+MAX_ASSETS_V1 = 2
 
-# Store the number of active hosts
-active_hosts = [len(city.hosts)]
 
-# Run the simulation for 180 months
-for month in range(months):
+def run_simulation(max_assets=None):
+    """Run the 180-month simulation.
 
-    city.iterate()
+    max_assets=None -> original rule (V0, no limit)
+    max_assets=2    -> modified rule (V1, max 2 places per host)
+    """
 
-    active = sum(
-        1 for host in city.hosts if len(host.assets) > 0
-    )
+    # Same seed in every run, so V0 and V1 start from the same city
+    random.seed(seed)
+    np.random.seed(seed)
 
-    active_hosts.append(active)
+    # Create and initialize the city
+    city = City(size, area_rates, max_assets)
+    city.initialize()
 
-# Calculate the final wealth of each host
+    # Store the number of active hosts
+    active_hosts = [len(city.hosts)]
+
+    # Run the simulation for 180 months
+    for month in range(months):
+
+        city.iterate()
+
+        active = sum(
+            1 for host in city.hosts if len(host.assets) > 0
+        )
+
+        active_hosts.append(active)
+
+    return city, active_hosts
+
+
+# Run both versions
+city, active_hosts = run_simulation()                   # V0 (original)
+city_v1, active_hosts_v1 = run_simulation(MAX_ASSETS_V1)  # V1 (modified)
+
+# Calculate the final wealth of each host (original simulation)
 wealth_data = []
 
 for host in city.hosts:
@@ -127,6 +146,8 @@ plt.close()
 
 years = np.arange(months + 1) / 12
 
+# Version 0: original rule
+
 plt.figure(figsize=(10, 6))
 
 plt.plot(
@@ -156,8 +177,60 @@ plt.savefig(
 
 plt.close()
 
+# Version 1: modified rule (V0 shown as a reference line)
+
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    years,
+    active_hosts,
+    color="lightgray",
+    linewidth=2,
+    linestyle="--",
+    label="V0: no limit"
+)
+
+plt.plot(
+    years,
+    active_hosts_v1,
+    color="darkorange",
+    linewidth=2,
+    label=f"V1: max {MAX_ASSETS_V1} places per host"
+)
+
+plt.title(
+    f"Evolution of Active Hosts over 15 Years "
+    f"(max {MAX_ASSETS_V1} places per host)"
+)
+plt.xlabel("Years")
+plt.ylabel("Number of active hosts")
+
+plt.xlim(0, 15)
+plt.ylim(0, size ** 2 + 5)
+
+plt.xticks(range(16))
+
+plt.grid(alpha=0.3)
+
+plt.legend()
+
+plt.tight_layout()
+
+plt.savefig(
+    reports / "graph2_v1.png",
+    dpi=300
+)
+
+plt.close()
+
 # Print simulation results
+max_v0 = max(len(host.assets) for host in city.hosts)
+max_v1 = max(len(host.assets) for host in city_v1.hosts)
+
 print("Simulation completed successfully.")
 print("Initial active hosts:", active_hosts[0])
-print("Final active hosts:", active_hosts[-1])
+print("Final active hosts (V0, no limit):", active_hosts[-1])
+print(f"Final active hosts (V1, max {MAX_ASSETS_V1}):", active_hosts_v1[-1])
+print("Largest host (V0):", max_v0, "places")
+print("Largest host (V1):", max_v1, "places")
 print("Graphs saved in the reports folder.")
