@@ -1,9 +1,10 @@
 name: final_project
 channels:
   - conda-forge
-dependencies: 
+dependencies:
   - python=3.13
   - pip
+  - libblas=*=*openblas
   - pandas=2.2
   - matplotlib=3.10
   - seaborn=0.13
