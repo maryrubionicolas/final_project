@@ -11,7 +11,7 @@
 
 ## Datasets (Part 2)
 
-All data comes from Inside Airbnb (https://insideairbnb.com/get-the-data/) 
+All data from December 2025 comes from Inside Airbnb (https://insideairbnb.com/get-the-data/). The March 2019 release is no longer publicly available on Inside Airbnb, so we use a public copy of the same release hosted by montera34. 
 
 | Release | Save as | Link |
 |---------|---------|------|
